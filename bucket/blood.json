@@ -1,0 +1,36 @@
+{
+    "version": "0.0.23",
+    "description": "Compiler toolchain for the Blood programming language (Windows x64 build is experimental)",
+    "homepage": "https://blood-lang.org",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/anomalyco/blood/releases/download/v0.0.23/blood-0.0.23-windows-x86_64.zip",
+            "hash": "5db3eb5c56217271f373b0000e5e6f8943a2eb22bf043af9d9da8aa95a2869dc"
+        }
+    },
+    "bin": [
+        [
+            "bin/blood.exe",
+            "blood"
+        ],
+        [
+            "bin/bdev.exe",
+            "bdev"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/anomalyco/blood"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/anomalyco/blood/releases/download/v$version/blood-$version-windows-x86_64.zip"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/anomalyco/blood/releases/download/v$version/SHA256SUMS.txt",
+            "find": "([a-fA-F\\d]{64})\\s+blood-$version-windows-x86_64\\.zip"
+        }
+    }
+}
